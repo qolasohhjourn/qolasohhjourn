@@ -1,0 +1,262 @@
+/* Import variabel warna dan font */
+:root {
+  --navy: #0a2647;
+  --mint-green: #20bf55;
+  --sky-blue: #93bfcf;
+  --off-white: #f7f7f7;
+  --dark-gray: #333333;
+  --font-heading: "Merriweather", serif;
+  --font-body: "Poppins", sans-serif;
+  --orange: #db6013;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--off-white);
+  color: var(--dark-gray);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background-color: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.navbar-nav a {
+  color: var(--navy);
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar-nav a:hover {
+  color: var(--mint-green);
+}
+
+/* Hero Section */
+.hero {
+  /* Kita gunakan display flex untuk menengahkan konten secara vertikal */
+  display: flex;
+  align-items: center;
+  min-height: 90vh; /* Tinggi minimal agar mengisi layar */
+  padding: 50px 5%;
+  background-color: var(--navy); /* Ubah background jadi warna solid navy */
+  color: white;
+}
+
+.hero-content {
+  display: flex; /* Membuat layout 2 kolom */
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px; /* Jarak antara teks dan foto */
+  width: 100%;
+  max-width: 1100px; /* Batas lebar maksimal */
+  margin: 0 auto; /* Menengahkan container */
+}
+
+.hero-text {
+  flex: 1; /* Biarkan teks mengambil sisa ruang */
+  text-align: left; /* Teks sekarang rata kiri */
+}
+
+.hero-text h1 {
+  font-family: var(--font-heading);
+  font-size: 3.2rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.hero-text p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  max-width: 500px; /* Batasi lebar paragraf agar mudah dibaca */
+}
+
+.hero-image {
+  flex-shrink: 0; /* Mencegah gambar menyusut */
+}
+
+.hero-image img {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%; /* Ini yang membuat gambar menjadi bulat! */
+  object-fit: cover; /* Memastikan gambar tidak gepeng */
+  border: 7px solid var(--orange); /* Bingkai hijau yang stylish */
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: var(--orange);
+  color: white;
+  padding: 12px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #1a9a46;
+  transform: translateY(-2px); /* Efek tombol sedikit terangkat */
+}
+
+/* --- TAMBAHAN STYLING DI BAWAH INI --- */
+
+/* Bagian Tulisan Terbaru */
+.latest-posts {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.latest-posts h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.8em;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 10px;
+}
+
+.main-content {
+  display: flex;
+  gap: 20px;
+}
+
+/* Grid untuk artikel, 2 card per baris */
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  flex: 3; /* Lebar lebih besar dari sidebar */
+}
+
+/* Card style tetap sama */
+.post-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-5px);
+}
+
+.post-card img {
+  width: 100%;
+  height: 50%;
+  object-fit: cover;
+}
+
+.post-card h3 {
+  font-size: 1.1em;
+  margin: 15px;
+}
+
+.post-card p {
+  font-size: 0.95em;
+  margin: 0 15px 15px;
+  flex-grow: 1;
+}
+
+.post-card a {
+  margin: 0 15px 15px;
+  color: #db4615;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Sidebar Profil */
+.profile-sidebar {
+  flex: 1; /* Lebar lebih kecil dari konten utama */
+  background-color: #f5f5f5;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.profile-sidebar img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+
+footer {
+  background-color: #db6013;  /* Warna latar belakang abu terang */
+  text-align: center;        /* Teks ditengah */
+  padding: 20px 10px;        /* Ruang di atas-bawah: 20px, kiri-kanan: 10px */
+  margin-top: 40px;          /* Jarak dari elemen atasnya */
+  font-size: 0.9em;          /* Ukuran font agak kecil */
+  color: #333;               /* Warna teks abu tua */
+  border-top: 1px solid #ddd; /* Garis batas atas agar tampak terpisah */
+}
+
+footer p {
+  margin: 0; /* Hilangkan margin default paragraf agar tidak membuat jarak berlebihan */
+}
+
+
+
+
+
+/* 📱 Desain Responsif (Pembaruan) */
+@media (max-width: 992px) {
+  /* (kode lain di sini tetap sama) */
+
+  .hero-text h1 {
+    font-size: 2.8rem;
+  }
+  .hero-image img {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* (kode lain di sini tetap sama) */
+
+  .hero {
+    min-height: auto; /* Hapus tinggi minimal di mobile */
+    padding-top: 100px; /* Beri jarak dari navbar */
+    padding-bottom: 60px;
+  }
+
+  .hero-content {
+    flex-direction: column; /* Ubah layout jadi vertikal (tumpuk) */
+    text-align: center;
+  }
+
+  .hero-text {
+    text-align: center; /* Tengahkan semua teks di mobile */
+  }
+
+  .hero-image {
+    margin-bottom: 30px; /* Jarak antara foto dan teks */
+    order: -1; /* Pindahkan foto ke atas teks */
+  }
+
+  .hero-image img {
+    width: 220px;
+    height: 220px;
+  }
+}
